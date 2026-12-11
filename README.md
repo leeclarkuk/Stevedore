@@ -179,15 +179,18 @@ generates shell completion.
 
 ## Install
 
-There is no release yet. Build from source with Go 1.27.4 or later:
+Download `stevedore` for Linux, macOS or Windows (amd64 or arm64) from
+the [releases page](https://github.com/leeclarkuk/Stevedore/releases),
+with `checksums.txt`. The latest release is
+[v0.1.0](https://github.com/leeclarkuk/Stevedore/releases/tag/v0.1.0).
+
+Or build from source with Go 1.27.4 or later:
 
 ```sh
 go install github.com/leeclarkuk/stevedore/cmd/stevedore@latest
 ```
 
-Releases will publish binaries for Linux, macOS and Windows (amd64 and
-arm64) on the
-[releases page](https://github.com/leeclarkuk/Stevedore/releases). See
+Releases are made by pushing a tag: see
 [docs/releasing.md](docs/releasing.md).
 
 ## Build and test
