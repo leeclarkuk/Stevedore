@@ -26,3 +26,29 @@ release:
   prerelease: auto
 changelog:
   disable: true
+# A cask in leeclarkuk/homebrew-tap, pushed over SSH with a deploy key that
+# can write only to that repository. Prereleases are skipped.
+homebrew_casks:
+  - name: stevedore
+    ids: [stevedore]
+    binaries: [stevedore]
+    homepage: https://github.com/leeclarkuk/Stevedore
+    description: Convert Docker Compose files into Kubernetes manifests
+    directory: Casks
+    skip_upload: auto
+    commit_msg_template: "stevedore {{ .Tag }}"
+    commit_author:
+      name: Lee Clark
+      email: 279765421+leeclarkuk@users.noreply.github.com
+    repository:
+      owner: leeclarkuk
+      name: homebrew-tap
+      branch: main
+      git:
+        url: git@github.com:leeclarkuk/homebrew-tap.git
+        private_key: "{{ .Env.HOMEBREW_TAP_DEPLOY_KEY }}"
+    hooks:
+      pre:
+        # The binaries aren't signed, so macOS would refuse to run them.
+        install_steps: |
+          run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/stevedore"]

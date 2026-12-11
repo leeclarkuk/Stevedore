@@ -34,6 +34,30 @@ jobs:
           git diff --exit-code -- testdata/golden
           test -z "$(git status --porcelain -- testdata/golden)"
 
+  goreleaser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      # Checks the release config and builds everything a tag would publish,
+      # including the cask, without publishing anything.
+      - uses: goreleaser/goreleaser-action@v7
+        with:
+          version: v2.20.3
+          args: check
+      - uses: goreleaser/goreleaser-action@v7
+        with:
+          version: v2.20.3
+          args: release --snapshot --clean
+        env:
+          HOMEBREW_TAP_DEPLOY_KEY: ""
+      - name: Show the cask
+        run: find dist -name stevedore.rb -exec cat {} +
+
   e2e:
     runs-on: ubuntu-latest
     needs: test
