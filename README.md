@@ -179,7 +179,13 @@ generates shell completion.
 
 ## Install
 
-Download `stevedore` for Linux, macOS or Windows (amd64 or arm64) from
+On macOS, with Homebrew:
+
+```sh
+brew install leeclarkuk/tap/stevedore
+```
+
+Or download `stevedore` for Linux, macOS or Windows (amd64 or arm64) from
 the [releases page](https://github.com/leeclarkuk/Stevedore/releases),
 with `checksums.txt`. The latest release is
 [v0.1.0](https://github.com/leeclarkuk/Stevedore/releases/tag/v0.1.0).
