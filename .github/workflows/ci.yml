@@ -46,3 +46,17 @@ jobs:
         with:
           cluster_name: stevedore-e2e
       - run: make e2e
+
+  actionlint:
+    # Checks the workflows, including their run: scripts with shellcheck,
+    # which the image bundles. The release workflow only runs on a tag, so
+    # this is the only check it gets before one.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      # actionlint v1.7.12, by digest, as Lift uses.
+      - uses: docker://rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+        with:
+          args: -color
